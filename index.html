@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The AI Arms Race</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>The AI Arms Race</h1>
+        <p>
+            Who is winning the AI arms race, how fast is the gap closing, and who is keeping their models closed?
+            We look at 3,722 AI models from 1950 to 2026 in three parts: how fast the compute behind them is growing,
+            how the US and China (and industry and academia) compare, and which models are open or closed.
+        </p>
+        <p>
+            Use the filters to pick a year range, highlight a country or show one kind of access. Every chart updates
+            together. You can also click a country in a chart or legend to highlight it everywhere.
+        </p>
+
+        <!-- Shared filters (Person A) -->
+        <div id="controls"></div>
+
+        <!-- ===== Act 1: The Escalation (Person A) ===== -->
+        <section class="act" id="act-escalation">
+            <h2>Act 1: The Escalation</h2>
+            <h3>Training compute of AI models over time</h3>
+            <p id="escalation-caption"></p>
+            <div id="escalation-legend"></div>
+            <div id="escalation-chart"></div>
+            <p>
+                <label><input type="checkbox" id="trend-toggle"> Show doubling time trend lines</label>
+            </p>
+            <p id="trend-result"></p>
+            <p class="note">
+                What is a FLOP? A FLOP (floating point operation) is one small math step a computer does, like multiplying
+                two decimal numbers. Training compute is the total number of these steps used to train a model, so it is a
+                good measure of how much computing power went into it. The chart uses a log scale, where each labeled line
+                is a power of ten, so moving up the axis means multiplying, not adding. Compute goes from 40 FLOP to almost
+                10²⁷ FLOP, so on a normal scale every model before about 2020 would be squashed flat against the bottom.
+                Only models that report their training compute are shown (about 1,430 of 3,722).
+            </p>
+        </section>
+
+        <!-- ===== Act 2: The Rivals (Person B) ===== -->
+        <section class="act" id="act-rivals">
+            <h2>Act 2: The Rivals</h2>
+
+            <h3>The race</h3>
+            <div id="race-chart"></div>
+
+            <h3>The gap tracker</h3>
+            <div id="gap-chart"></div>
+
+            <h3>Industry vs academia</h3>
+            <div id="org-chart"></div>
+        </section>
+
+        <!-- ===== Act 3: The Policy (Person C) ===== -->
+        <section class="act" id="act-policy">
+            <h2>Act 3: The Policy</h2>
+            <h3>Open vs closed models</h3>
+            <div id="policy-chart"></div>
+        </section>
+
+        <!-- ===== Where are we now? (Person C) ===== -->
+        <section class="act" id="act-summary">
+            <h2>Where are we now?</h2>
+            <div id="summary-panel"></div>
+        </section>
+
+        <!-- ===== About the data (Person A) ===== -->
+        <h2>About the Data</h2>
+        <p>
+            Our data is Epoch AI's "Data on AI models", a database of 3,735 machine learning models from 1950 to 2026
+            with their organization, country, publication date, training compute, parameters, cost and how they were
+            released. We used a Python script to clean it into one file that every chart loads. The script lists each
+            country and organization type once per model (the raw data repeats them, like "China,China"), groups
+            countries so each one keeps the same color in every chart, groups the seven kinds of access into open
+            weights, API or hosted, and unreleased, and flags notable and frontier models. We dropped 13 models with no
+            publication date.
+        </p>
+        <p>
+            Many values are missing. Training compute is reported for only 1,430 of the 3,735 models and training cost
+            for only 225, so the compute chart shows only models with known compute, and cost often reads "Not reported".
+            Models made by organizations in more than one country are grouped as "Multinational". Epoch also lists Hong
+            Kong separately from China, and we kept it that way.
+        </p>
+
+        <!-- ===== References and acknowledgements (Person A) ===== -->
+        <h2>References and Acknowledgements</h2>
+        <ul>
+            <li>Epoch AI, "Data on AI models." Published online at epoch.ai. Retrieved December 2026 from
+                <a href="https://epoch.ai/data/ai-models">epoch.ai/data/ai-models</a>. Used under the
+                <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 license</a>.</li>
+            <li>Sevilla, J., Heim, L., Ho, A., Besiroglu, T., Hobbhahn, M. and Villalobos, P. (2022). "Compute Trends Across
+                Three Eras of Machine Learning." <a href="https://arxiv.org/abs/2202.05924">arXiv:2202.05924</a>. We compared
+                our doubling time results to theirs.</li>
+            <li>Epoch AI's own charts of training compute over time inspired the log scale scatter in Act 1.</li>
+            <li>D3.js version 7: <a href="https://d3js.org">d3js.org</a></li>
+            <li>Our CMSC471 labs and Assignments 1 and 2 (chart setup, tooltips and shared filters).</li>
+        </ul>
+        <p>Thanks to Epoch AI for collecting this data and sharing it openly.</p>
+    </div>
+
+    <div id="tooltip" style="display:none"></div>
+
+    <!-- Load D3.js -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <!-- state.js first because the others use it, main.js last because it starts everything -->
+    <script src="js/state.js"></script>
+    <script src="js/tooltip.js"></script>
+    <script src="js/controls.js"></script>
+    <script src="js/escalation.js"></script>
+    <script src="js/race.js"></script>
+    <script src="js/gapTracker.js"></script>
+    <script src="js/orgShare.js"></script>
+    <script src="js/policy.js"></script>
+    <script src="js/summary.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
