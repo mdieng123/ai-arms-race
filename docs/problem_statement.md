@@ -1,0 +1,12 @@
+# Visualization problem statement (Person B)
+
+AI progress is often described as a competition between countries and organizations, but it is difficult to see how that competition changes over time. Headlines about individual models do not show the broader history. Our interactive visualization helps readers explore three related questions: how quickly training compute has grown, how the United States and China compare, and how the release of AI models differs across industry, academia, and access types. The goal is to show patterns that cannot be understood from one model or one year alone.
+
+The visualization uses model records from Epoch AI. Readers can filter by year and release access, highlight countries across linked charts, and move through a year by year race of notable model releases. Our gap tracker adds a derived comparison: whenever a Chinese model sets a new record in reported training compute, we compare its release date with the earliest US model in the dataset that reported at least that much compute. This shows the timing of compute thresholds, not which model performs better. A stacked area chart also shows the yearly share of releases from industry, academia, mixed teams, and other organizations. Together, these charts help readers examine the competition while recognizing that missing compute values and differences in model reporting limit what the data can tell us.
+
+## Design decisions for Person B
+
+- Race chart: Horizontal bars show cumulative notable model counts, with one consistent country color. A year slider and play button make change over time easy to explore. The horizontal scale uses the maximum count for the selected range so bar lengths are comparable across animation frames.
+- Gap tracker: Compute records are defined from the complete historical record, even when the reader narrows the visible year range. Positive and negative month values distinguish which country crossed a compute threshold first. Only records with a comparable US threshold are plotted. Missing values are explained, and the caption explicitly avoids equating compute with capability.
+- Industry and academia: A 100% stacked area chart compares shares rather than raw counts across years. Mixed organizations are shown separately. A selected country focuses this chart on its own organizations, and years with no models are left blank.
+- Interaction: Charts use the shared filters without editing Person A's code. Clicking a country in the race or gap chart uses the existing toggleCountry function so Act 1 responds too.
