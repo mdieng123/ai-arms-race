@@ -4,6 +4,8 @@ An interactive visualization of 3,722 AI models from 1950 to 2026: how fast the 
 
 **Live site:** https://mdieng123.github.io/ai-arms-race/
 
+**Code:** https://github.com/mdieng123/ai-arms-race
+
 **Team:**
 | Person | Name | Part |
 |---|---|---|
@@ -21,10 +23,8 @@ The page tells the story in three acts. Story text stays next to each chart as y
 
 Headline findings (computed from the data): compute doubles about every 6 months since 2010, China trails the US compute frontier by about 11 months, and in 2025 China released 69% of its models with open weights compared with 43% for the US.
 
-## Status
-All three parts are done. The PDF report is `docs/AI_Arms_Race_Report.pdf` (fill in the group number in `scripts/build_report.py` and rebuild it, see below). A demo video script is in `docs/demo_script.md`.
-
-**For everyone's AI assistant:** read `PROJECT.md` first and copy the style of `js/escalation.js`. Keep page text plain with no dashes. Add a line to `LOG.md` every time you work.
+## Write up
+The sections of our report are in `docs/`: the problem statement (`problem_statement.md`), the dataset (`dataset_section.md`), design decisions (`design_decisions.md`) and process notes (`process_notes.md`). Chart screenshots are in `docs/img/`. `LOG.md` records who worked on what.
 
 ## Files
 ```
@@ -39,7 +39,7 @@ js/summary.js              headline findings and the "Where are we now?" panel
 js/scrolly.js              scroll steps, act menu, progress bar, story buttons
 scripts/prepare_data.py    cleans the raw Epoch AI data
 scripts/build_report.py    builds the PDF report from docs/*.md
-docs/                      report sections, figures (docs/img), PDF, demo script
+docs/                      report sections and figures (docs/img)
 ```
 
 ## Run locally
@@ -59,11 +59,11 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```bash
 python3 scripts/build_report.py
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer \
-  --print-to-pdf=docs/AI_Arms_Race_Report.pdf "file://$PWD/docs/report.html"
+  --print-to-pdf=AI_Arms_Race_Report.pdf "file://$PWD/docs/report.html"
 ```
 Or open `docs/report.html` in a browser and use Print, Save as PDF.
 
 ## Data and credit
 Data from Epoch AI, "Data on AI models." Published online at epoch.ai. Retrieved from https://epoch.ai/data/ai-models. Used under the [Creative Commons Attribution 4.0 license](https://creativecommons.org/licenses/by/4.0/). The raw files in `data/raw/` are Epoch AI's, unchanged.
 
-Our doubling time trend lines were checked against Sevilla et al. (2022), "Compute Trends Across Three Eras of Machine Learning" (arXiv:2202.05924), and the Act 1 scatter was inspired by Epoch AI's own compute charts. Built with D3.js v7.
+Our doubling time trend lines were checked against Sevilla et al. (2022), "Compute Trends Across Three Eras of Machine Learning" (arXiv:2202.05924), and the Act 1 scatter was inspired by Epoch AI's own compute charts. The scrollytelling layout follows the style of news graphics such as The Pudding and The New York Times. Built with D3.js v7.
