@@ -35,8 +35,9 @@ js/escalation.js         A  Act 1, DONE
 js/race.js               B  placeholder, replace it
 js/gapTracker.js         B  placeholder, replace it
 js/orgShare.js           B  placeholder, replace it
-js/policy.js             C  placeholder, replace it
-js/summary.js            C  placeholder, replace it ("where are we now?" panel)
+js/policy.js             C  Act 3, DONE
+js/summary.js            C  headline findings + "where are we now?" panel, DONE
+js/scrolly.js            C  scrollytelling (scenes, act menu, story buttons), DONE
 scripts/, data/, docs/dataset_section.md   A, DONE
 LOG.md                   everyone
 ```

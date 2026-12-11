@@ -56,8 +56,11 @@ function updateGap(data) {
   const visible = records.filter(d => d.date.getFullYear() >= filters.startYear &&
     d.date.getFullYear() <= filters.endYear);
   const plotted = visible.filter(d => d.months != null);
+  // Person C: start the axis a year before the first record in view, so the points are not squeezed
+  // into the right edge when the year range starts in 1950.
+  const firstRecordYear = plotted.length ? d3.min(plotted, d => d.date.getFullYear()) - 1 : filters.startYear;
   const x = d3.scaleTime()
-    .domain([new Date(filters.startYear, 0, 1), new Date(filters.endYear + 1, 0, 1)])
+    .domain([new Date(Math.max(filters.startYear, firstRecordYear), 0, 1), new Date(filters.endYear + 1, 0, 1)])
     .range([0, gapWidth]);
   const bound = Math.max(6, ...plotted.map(d => Math.abs(d.months)));
   const y = d3.scaleLinear().domain([-bound * 1.1, bound * 1.1])
@@ -99,14 +102,44 @@ function updateGap(data) {
     .on('mouseout', hideTooltip)
     .on('click', () => toggleCountry('China'));
 
-  // Highlight a named milestone only when it is actually a record in the data.
-  const milestone = plotted.find(d => d.model.toLowerCase().includes('deepseek-v3'));
-  const annotation = gapSvg.select('.gap-annotations').selectAll('text')
-    .data(milestone ? [milestone] : []).join('text')
-    .attr('x', d => Math.max(6, Math.min(gapWidth - 115, x(d.date) - 120)))
-    .attr('y', d => Math.max(17, y(d.months) - 12))
-    .style('font-size', '12px').attr('font-weight', 'bold')
-    .attr('fill', '#333').text('DeepSeek-V3 (2024)');
+  // Person C: name the two halves of the chart so a newcomer knows what up and down mean
+  const regions = gapSvg.select('.gap-annotations');
+  regions.selectAll('text.gap-region')
+    .data([
+      { text: 'Above the line: the US reached this compute first', y: 14 },
+      { text: 'Below the line: China reached it first', y: gapHeight - 8 }
+    ])
+    .join('text').attr('class', 'gap-region')
+    .attr('x', 8).attr('y', d => d.y).text(d => d.text);
+
+  // Person C: annotate the turning points, chosen from the data (no hard coded model names):
+  // the first record, the one where China got there first (if any), and the latest record.
+  const notes = [];
+  if (plotted.length) {
+    const first = plotted[0];
+    const last = plotted[plotted.length - 1];
+    const ahead = plotted.find(d => d.months < 0);
+    const lag = first.months >= 18 ? Math.round(first.months / 12) + ' years' : Math.round(first.months) + ' months';
+    notes.push({ d: first, text: first.months >= 0 ? `${first.model}: ${lag} behind` : `${first.model}: China first` });
+    if (ahead && ahead !== first && ahead !== last) notes.push({ d: ahead, text: `${ahead.model}: China first, by ${Math.abs(Math.round(ahead.months))} months` });
+    if (last !== first) notes.push({ d: last, text: `Latest, ${last.model}: ${Math.round(last.months)} months behind` });
+  }
+  const noteGroups = regions.selectAll('g.gap-note').data(notes).join('g').attr('class', 'gap-note');
+  noteGroups.each(function (n) {
+    const g = d3.select(this);
+    g.selectAll('*').remove();
+    const px = x(n.d.date);
+    const py = y(n.d.months);
+    // Put labels on the side with more room, and below points near the top
+    const right = px < gapWidth * 0.6;
+    const ty = n.d.months < 0 ? py + 34 : (py < 40 ? py + 30 : py - 24);
+    const tx = right ? px + 12 : px - 12;
+    g.append('line').attr('x1', px).attr('y1', py).attr('x2', tx).attr('y2', ty - 4)
+      .attr('stroke', '#555').attr('stroke-width', 1);
+    g.append('text').attr('class', 'gap-annotation')
+      .attr('x', right ? tx + 3 : tx - 3).attr('y', ty)
+      .attr('text-anchor', right ? 'start' : 'end').text(n.text);
+  });
 
   d3.select('#gap-caption').text(
     `${plotted.length} of ${visible.length} new Chinese compute records in the selected years have a matching US compute threshold in the data. ` +

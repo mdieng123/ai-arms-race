@@ -4,16 +4,43 @@ An interactive visualization of 3,722 AI models from 1950 to 2026: how fast the 
 
 **Live site:** https://mdieng123.github.io/ai-arms-race/
 
-**Team:** Mouhamadou Dieng (A), Buruk Ayalew, Meksud
+**Team:**
+| Person | Name | Part |
+|---|---|---|
+| A | Mouhamadou Dieng | Data cleaning, page, shared filters, Act 1 The Escalation, dataset section |
+| B | Meksud | Act 2 The Rivals: race chart, gap tracker, industry vs academia, problem statement |
+| C | Buruk Ayalew | Act 3 The Policy, scrollytelling, "Where are we now?" panel, headline findings, polish, process notes, PDF |
 
-## Status: where to pick up
-**Person A is done:** data cleaning (`scripts/prepare_data.py`, `data/ai_models_clean.csv`), the page with a section for each act, the shared filters (`js/state.js`, `js/controls.js`), Act 1 The Escalation (`js/escalation.js`: log scale scatter, tooltips, landmark labels, doubling time trend lines), the About the Data and References sections, and the PDF dataset section (`docs/dataset_section.md`).
+## What's on the page
+The page tells the story in three acts. Story text stays next to each chart as you scroll, and every chart is linked through one set of filters (year range, highlighted country, access type).
 
-**Person B, next:** replace the placeholders in `js/race.js`, `js/gapTracker.js` and `js/orgShare.js`, link them to the shared filters, and write `docs/problem_statement.md`.
+1. **The Escalation:** a log scale scatter of training compute over time, with doubling time trend lines.
+2. **The Rivals:** a bar chart race of notable models by country, the **gap tracker** (how many months China's new compute records trail the US), and the industry vs academia share over time.
+3. **The Policy:** open vs closed models by country and over time. Click an access type to filter every chart.
+4. **Where are we now?:** stat tiles that recompute for the filters you pick.
 
-**Person C, next:** replace the placeholders in `js/policy.js` and `js/summary.js`, add the scrollytelling, polish every chart, write the process notes and put together the PDF.
+Headline findings (computed from the data): compute doubles about every 6 months since 2010, China trails the US compute frontier by about 11 months, and in 2025 China released 69% of its models with open weights compared with 43% for the US.
+
+## Status
+All three parts are done. The PDF report is `docs/AI_Arms_Race_Report.pdf` (fill in the group number in `scripts/build_report.py` and rebuild it, see below). A demo video script is in `docs/demo_script.md`.
 
 **For everyone's AI assistant:** read `PROJECT.md` first and copy the style of `js/escalation.js`. Keep page text plain with no dashes. Add a line to `LOG.md` every time you work.
+
+## Files
+```
+index.html                 the page (one section per act)
+css/style.css              styles and the scrollytelling layout
+js/state.js                data, country colors, shared filters, updateAll()
+js/controls.js             filter bar
+js/escalation.js           Act 1
+js/race.js, gapTracker.js, orgShare.js   Act 2
+js/policy.js               Act 3
+js/summary.js              headline findings and the "Where are we now?" panel
+js/scrolly.js              scroll steps, act menu, progress bar, story buttons
+scripts/prepare_data.py    cleans the raw Epoch AI data
+scripts/build_report.py    builds the PDF report from docs/*.md
+docs/                      report sections, figures (docs/img), PDF, demo script
+```
 
 ## Run locally
 ```bash
@@ -27,6 +54,14 @@ The clean file is already in the repo. To rebuild it from the raw Epoch AI files
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python scripts/prepare_data.py
 ```
+
+## Rebuild the PDF report
+```bash
+python3 scripts/build_report.py
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer \
+  --print-to-pdf=docs/AI_Arms_Race_Report.pdf "file://$PWD/docs/report.html"
+```
+Or open `docs/report.html` in a browser and use Print, Save as PDF.
 
 ## Data and credit
 Data from Epoch AI, "Data on AI models." Published online at epoch.ai. Retrieved from https://epoch.ai/data/ai-models. Used under the [Creative Commons Attribution 4.0 license](https://creativecommons.org/licenses/by/4.0/). The raw files in `data/raw/` are Epoch AI's, unchanged.

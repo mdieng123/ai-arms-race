@@ -51,7 +51,7 @@ function initRace() {
   raceSvg.append('text').attr('class', 'labels')
     .attr('x', raceWidth / 2).attr('y', raceHeight + 40)
     .attr('text-anchor', 'middle').text('Cumulative notable models');
-  raceYear = filters.startYear;
+  raceYear = filters.endYear; // Person C: open on the full picture, Play starts from the first year
 }
 
 function raceStop() {
@@ -64,7 +64,7 @@ function raceStop() {
 function updateRace(data) {
   // A change of global year range limits the animation, but does not reset it unnecessarily.
   if (raceYear == null || raceYear < filters.startYear || raceYear > filters.endYear) {
-    raceYear = filters.startYear;
+    raceYear = filters.endYear;
   }
   raceDraw();
 }

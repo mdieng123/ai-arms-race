@@ -15,8 +15,8 @@ const landmarks = [
   { model: 'Perceptron Mark I', label: 'Perceptron (1957)', dx: 10, dy: -25 },
   { model: 'AlexNet', label: 'AlexNet (2012)', dx: -200, dy: 30 },
   { model: 'Transformer', label: 'Transformer (2017)', dx: -250, dy: -10 },
-  { model: 'GPT-3 175B (davinci)', label: 'GPT-3 (2020)', dx: -260, dy: -15 },
-  { model: 'GPT-4 (Mar 2023)', label: 'GPT-4 (2023)', dx: -270, dy: -10 },
+  { model: 'GPT-3 175B (davinci)', label: 'GPT-3 (2020)', dx: -260, dy: 10 },
+  { model: 'GPT-4 (Mar 2023)', label: 'GPT-4 (2023)', dx: -270, dy: 4 },
   { model: 'GPT-6 Astra', label: 'GPT-6 Astra (2026), the most compute so far', dx: -260, dy: 0 },
   { model: 'DeepSeek-V3', label: 'DeepSeek-V3 (China, 2024)', dx: -30, dy: 190 }
 ];

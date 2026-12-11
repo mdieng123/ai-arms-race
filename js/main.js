@@ -15,6 +15,7 @@ function init() {
       initOrgShare();
       initPolicy();
       initSummary();
+      initScrolly(); // Person C: scroll steps and story buttons
 
       updateAll();
     })
